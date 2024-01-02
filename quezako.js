@@ -13,13 +13,13 @@ $(function () {
         if (document.querySelector("#mnemo_personal")) {
             let strSearch = $('#KanjiFront span:first').text();
             let strKanjiOnly = strSearch.replace(/[^一-龯々ヶ]/gi, "");
-            let strDetails = '';
 
-            Array.from(strKanjiOnly).forEach((element) => {
+            Array.from(strKanjiOnly).forEach((element, index) => {
+                let isLastElement = index == strKanjiOnly.length - 1;
+                let strDetails = '';
                 let strDetails2 = '';
                 let strDetails3 = '';
                 let strDetails4 = '';
-
                 $.ajax({
                     type: 'GET',
                     dataType: 'json',
@@ -35,7 +35,6 @@ $(function () {
                             success: function (data) {
                                 strDetails3 = data[0]['chmn_mean'] ? data[0]['chmn_mean'] : `<u>${element}</u>: ${data[0]['mean']}`;
                                 strDetails4 = data[0]['fr_chmn_mnemo'] ? `- Mnemo chmn:<br>${data[0]['fr_chmn_mnemo']}` : '';
-
 
                                 strDetails += `<details><summary>${strDetails3}</summary>`;
                                 strDetails += `${strDetails2}${strDetails4}`;
@@ -57,9 +56,9 @@ $(function () {
                                         }
 
                                         strDetails += "</details></details><hr>";
+                                        strDetails = strDetails.replace(/(\p{Script=Han})/gu, '<a class="kanjiHover" href="https://quezako.com/tools/anki/anki.php?kanji=$1">$1</a>');
                                         document.querySelector("#mnemo_personal").innerHTML += strDetails;
-
-                                        main();
+                                        strDetails = '';
                                     }
                                 });
                             }
@@ -67,10 +66,10 @@ $(function () {
                     }
                 });
             });
-        } else {
-            main();
         }
     }
+
+    main();
 
     function main() {
         // JLPT
