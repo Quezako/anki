@@ -80,10 +80,6 @@ $html = <<<HTML
 </script>
 HTML;
 
-function vardump($val) {
-    echo '<pre>', var_dump($val), '</pre>';
-}
-
 try {
     $pdo = new PDO("mysql:host=quezako.mysql.db;dbname=quezako;charset=utf8mb4", 'quezako', 'TWPnsHsA2CStP2Xt3aUCw8YKngpiPW');
     $pdo->setAttribute(PDO::MYSQL_ATTR_INIT_COMMAND, 'SET NAMES utf8');
